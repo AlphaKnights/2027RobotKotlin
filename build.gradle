@@ -4,7 +4,7 @@ plugins {
     id "java"
     id "application"
     id "org.jetbrains.kotlin.jvm" version "2.4.0"
-    id "org.wpilib.GradleRIO" version "2027.0.0-alpha-7"
+    id "org.wpilib.GradleRIO" version "2027.1-1.0-beta"
     id "idea"
     id "org.jlleitschuh.gradle.ktlint" version "12.2.0"
     id "com.diffplug.spotless" version "7.0.3"
@@ -24,7 +24,7 @@ java {
     targetCompatibility = javaVersion
 }
 
-def ROBOT_MAIN_CLASS = "frc.robot.Main"
+def ROBOT_MAIN_CLASS = "first.Main"
 
 // Define my targets (SystemCore) and artifacts (deployable files)
 // This is added by GradleRIO's backing project DeployUtils.
@@ -164,7 +164,7 @@ spotless {
         endWithNewline()
         licenseHeader(
                 "/*\n" +
-                        " * (C) 2025 Galvaknights\n" +
+                        " * (C) 2027 Galvaknights\n" +
                         " */\n"
         )
     }
@@ -172,7 +172,7 @@ spotless {
 
 detekt {
     buildUponDefaultConfig = true // preconfigure defaults
-    allRules = true // do not activate every rule by default
-    // config.setFrom("config/detekt/detekt.yml") // point to your custom config defining rules to run, overwriting default behavior
+    allRules = false // do not activate every rule by default
+    config.setFrom("config/detekt/detekt.yml") // point to your custom config defining rules to run, overwriting default behavior
     baseline = file("$projectDir/config/baseline.xml") // a way of suppressing issues before introducing detekt
 }
